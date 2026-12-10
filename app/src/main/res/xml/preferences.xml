@@ -117,6 +117,13 @@
 
         <SwitchPreferenceCompat
             android:defaultValue="false"
+            android:key="@string/prefKey_show_wtf_logs"
+            android:summary="@string/settings_show_wtf_logs_summary"
+            android:title="@string/settings_show_wtf_logs"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
             android:key="@string/prefKey_force_english"
             android:title="@string/settings_force_eng"
             app:iconSpaceReserved="false" />

@@ -46,6 +46,9 @@ class MainActivity : AppCompatActivity(), CrashAdapter.Listener, SearchView.OnQu
     SearchView.OnCloseListener {
     private val mLoader = CrashLoader()
     private var mCombineApps = false
+    private var mCombineSameStackTrace = true
+    private var mShowWtfLogs = false
+    private var mBlacklistSignature = ""
     private var mHasCrash = false
     private var mHandler: Handler? = null
     private var mAdapter: CrashAdapter? = null
@@ -150,6 +153,9 @@ class MainActivity : AppCompatActivity(), CrashAdapter.Listener, SearchView.OnQu
         }
 
         mCombineApps = PreferenceHelper.combineSameApps
+        mCombineSameStackTrace = PreferenceHelper.combineSameStackTrace
+        mShowWtfLogs = PreferenceHelper.showWtfLogs
+        mBlacklistSignature = PreferenceHelper.blacklistList.joinToString(",")
         mAdapter!!.setCombineSameApps(!mHasCrash && mCombineApps)
         binding.mainCrashView.setReverseOrder(mHasCrash || !mCombineApps)
 
@@ -213,6 +219,25 @@ class MainActivity : AppCompatActivity(), CrashAdapter.Listener, SearchView.OnQu
         mAdapter!!.setSearchPackageName(
             this, PreferenceHelper.searchPackageName
         )
+        if (!mHasCrash) {
+            val newCombineApps = PreferenceHelper.combineSameApps
+            val newCombineTrace = PreferenceHelper.combineSameStackTrace
+            val newShowWtf = PreferenceHelper.showWtfLogs
+            val newBlacklistSig = PreferenceHelper.blacklistList.joinToString(",")
+            if (newCombineApps != mCombineApps ||
+                newCombineTrace != mCombineSameStackTrace ||
+                newShowWtf != mShowWtfLogs ||
+                newBlacklistSig != mBlacklistSignature
+            ) {
+                mCombineApps = newCombineApps
+                mCombineSameStackTrace = newCombineTrace
+                mShowWtfLogs = newShowWtf
+                mBlacklistSignature = newBlacklistSig
+                mAdapter!!.setCombineSameApps(mCombineApps)
+                binding.mainCrashView.setReverseOrder(!mCombineApps)
+                loadData()
+            }
+        }
         sVisible = true
         mHandler!!.post(mUpdateCheckerRunnable)
     }
@@ -270,6 +295,7 @@ class MainActivity : AppCompatActivity(), CrashAdapter.Listener, SearchView.OnQu
             this,
             PreferenceHelper.combineSameStackTrace,
             PreferenceHelper.combineSameApps,
+            PreferenceHelper.showWtfLogs,
             PreferenceHelper.blacklistList
         )
     }

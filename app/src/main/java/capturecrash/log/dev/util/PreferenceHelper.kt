@@ -52,6 +52,9 @@ object PreferenceHelper {
     val ignoreThreadDeath: Boolean
         get() = getSharedBoolean(R.string.prefKey_ignore_threaddeath, true)
 
+    val showWtfLogs: Boolean
+        get() = getSharedBoolean(R.string.prefKey_show_wtf_logs, false)
+
     val forceEnglish: Boolean
         get() = getSharedBoolean(R.string.prefKey_force_english, false)
 

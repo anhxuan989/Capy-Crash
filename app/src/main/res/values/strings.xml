@@ -94,6 +94,8 @@
     <string name="settings_autostart_on_boot_summary">Automatically start Capy Crash on device boot alongside other system processes</string>
     <string name="settings_ignore_threaddeath">Ignore ThreadDeath Errors</string>
     <string name="settings_ignore_threaddeath_summary">A ThreadDeath Error gets thrown to force stop a worker thread. It is a \"normal occurrence\" and does not make apps crash</string>
+    <string name="settings_show_wtf_logs">Show WTF logs</string>
+    <string name="settings_show_wtf_logs_summary">Show non-fatal \"What a Terrible Failure\" (Log.wtf) reports that do not make apps crash</string>
     <string name="settings_about">About Capy Crash</string>
 
     <!-- About screen -->

@@ -31,6 +31,7 @@ public class CrashLoader {
     private WeakReference<MainActivity> mListener;
     private boolean mCombineSameTrace;
     private boolean mCombineSameApps;
+    private boolean mShowWtfLogs;
     private List<String> mBlacklist;
 
     @NonNull
@@ -89,10 +90,11 @@ public class CrashLoader {
     }
 
     public void loadData(MainActivity activity, boolean combineSameStackTrace,
-                         boolean combineSameApps, List<String> blacklist) {
+                         boolean combineSameApps, boolean showWtfLogs, List<String> blacklist) {
         mListener = new WeakReference<>(activity);
         mCombineSameTrace = combineSameStackTrace;
         mCombineSameApps = combineSameApps;
+        mShowWtfLogs = showWtfLogs;
         mBlacklist = blacklist;
         new Thread(() -> {
             Crash[] result = CrashDatabase.selectAll();
@@ -103,7 +105,13 @@ public class CrashLoader {
                 listener.runOnUiThread(() -> listener.onDataLoaded(null));
                 return;
             }
-            ArrayList<Crash> data = new ArrayList<>(Arrays.asList(result));
+            ArrayList<Crash> data = new ArrayList<>();
+            for (Crash c : result) {
+                if (!mShowWtfLogs && c.description != null && c.description.startsWith("[WTF]")) {
+                    continue;
+                }
+                data.add(c);
+            }
             if (mCombineSameApps)
                 sortApps(listener, data);
             data = combineStackTraces(data);

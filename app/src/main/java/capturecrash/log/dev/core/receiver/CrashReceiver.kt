@@ -30,6 +30,7 @@ import capturecrash.log.dev.util.PreferenceHelper.mutedList
 import capturecrash.log.dev.util.PreferenceHelper.showActionButtons
 import capturecrash.log.dev.util.PreferenceHelper.showNotifications
 import capturecrash.log.dev.util.PreferenceHelper.showStackTraceNotifications
+import capturecrash.log.dev.util.PreferenceHelper.showWtfLogs
 import capturecrash.log.dev.util.convertToBitmap
 import capturecrash.log.dev.util.getCompatColor
 import capturecrash.log.dev.util.setPendingIntentFlag
@@ -60,6 +61,8 @@ class CrashReceiver : BroadcastReceiver() {
     private fun handleCrashIntent(context: Context, intent: Intent) {
         val rawDesc = intent.getStringExtra(Intents.INTENT_DESCRIPTION) ?: return
         if (rawDesc.startsWith(ThreadDeath::class.java.name) && ignoreThreadDeath)
+            return
+        if (rawDesc.startsWith("[WTF]") && !showWtfLogs)
             return
 
         val pkgName = intent.getStringExtra(Intents.INTENT_PACKAGE_NAME)

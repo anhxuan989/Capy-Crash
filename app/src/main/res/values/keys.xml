@@ -22,6 +22,7 @@
     <string name="prefKey_permission_status">pref_permission_status</string>
     <string name="prefKey_autostart_on_boot">pref_autostart_on_boot</string>
     <string name="prefKey_ignore_threaddeath">ignore_threaddeath</string>
+    <string name="prefKey_show_wtf_logs">show_wtf_logs</string>
     <string name="prefKey_force_english">force_english</string>
     <string name="prefKey_about_scoop">pref_about_scoop</string>
 </resources>
